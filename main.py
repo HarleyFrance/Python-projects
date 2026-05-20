@@ -8,22 +8,28 @@ df = pd.read_csv('topics.csv')
 
 for index, row in df.iterrows():
 
-    #Set the main page for the topic
-    pdf.set_font("Arial", style="B", size=24)
     pdf.add_page()
+    pdf.set_font("Arial", style="B", size=24)
     pdf.set_text_color(100, 100, 100)
     pdf.cell(0, 12, txt=row['Topic'], ln=1, align='L')
-    pdf.line(10, 22, 200, 22)
 
-    #Set the footer for main page
+    # Set multiple lines
+    for i in range(27):
+        pdf.set_line_width(0.2)
+        pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+        pdf.ln(10)
+
+    # Footer for main page
     pdf.set_y(-15)
     pdf.set_font('Arial', 'I', 8)
     pdf.cell(0, 10, row['Topic'], 0, 0, 'R')
 
-    #Set the remaining pages for the topic
-    for i in range(row["Pages"] -1):
+    for i in range(row["Pages"] - 1):
         pdf.add_page()
-        #Set the footer for remaining pages
+        for j in range(27):
+            pdf.set_line_width(0.2)
+            pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+            pdf.ln(10)
         pdf.set_y(-15)
         pdf.set_font('Arial', 'I', 8)
         pdf.cell(0, 10, row['Topic'], 0, 0, 'R')
